@@ -25,9 +25,9 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="logo">GAME<span>CLASS</span></div><div class="top-note">Spill når du vil · Gratis spill</div></header>
+  <header class="topbar"><div class="logo">GAME<span>CLASS</span></div><div class="top-note">Spill favorittene dine · Alt samlet på ett sted</div></header>
   <main>
-    <section class="hero"><div><div class="eyebrow">Velkommen til GameClass</div><h1>Finn et spill.<br>Sett i gang.</h1><p>En enkel samling av morsomme nettspill. Søk, velg en kategori og finn favoritten din.</p></div><input id="search" class="search" type="search" placeholder="Søk etter spill …" aria-label="Søk etter spill"></section>
+    <section class="hero"><div><div class="eyebrow">Velkommen til GameClass</div><h1>Finn et spill.<br>Sett i gang.</h1><p>Velkommen til GameClass! Søk blant spillene, velg en kategori og legg favorittene dine til i listen.</p></div><input id="search" class="search" type="search" placeholder="Søk etter spill …" aria-label="Søk etter spill"></section>
     <nav class="toolbar" id="filters"><button class="chip active" data-cat="Alle">Alle spill</button><button class="chip" data-cat="Racing">Racing</button><button class="chip" data-cat="Action">Action</button><button class="chip" data-cat="Sport">Sport</button><button class="chip" data-cat="Arcade">Arcade</button><button class="chip" data-cat="Favoritter">★ Favoritter</button></nav>
     <section id="recentSection" hidden><div class="section-head"><h2>Spilt nylig</h2></div><div class="grid" id="recentGrid"></div></section>
     <div class="section-head"><h2 id="listTitle">Alle spill</h2><span class="count" id="count"></span></div>
@@ -37,21 +37,21 @@
   <section class="player" id="player" aria-label="Spillvisning">
     <div class="playerbar"><button id="back">← Tilbake</button><strong id="playingTitle">Spill</strong><button id="fullscreen">⛶ Fullskjerm</button></div>
     <div class="framewrap"><iframe id="gameFrame" title="Spill" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <div class="playerhint" id="playerHint">Hvis spillet ikke vises, kan det hende spillstedet blokkerer innebygging.</div>
+    <div class="playerhint" id="playerHint">Hvis spillet ikke vises, kan utgiveren blokkere innebygging. Da må vi finne en versjon som tillater spilling direkte her.</div>
   </section>
 <script>
 const games = [
- {id:'driftboss',name:'Drift Boss',cat:'Racing',emoji:'🏎️',desc:'Drift deg gjennom banen',url:'https://driftboss.io/',colors:['#ff8a45','#d83f75']},
- {id:'monkeymart',name:'Monkey Mart',cat:'Action',emoji:'🐵',desc:'Driv din egen butikk',url:'https://monkeymart.org/',colors:['#f7c65b','#e77d43']},
- {id:'drivemad',name:'Drive Mad',cat:'Racing',emoji:'🚙',desc:'Kjør gjennom vanskelige baner',url:'https://drivemad.io/',colors:['#52c8d9','#3472b9']},
- {id:'flappybird',name:'Flappy Bird',cat:'Arcade',emoji:'🐤',desc:'Hold fuglen i lufta',url:'https://flappybird.io/',colors:['#78d7b1','#3b9b9c']},
- {id:'subwaysurfers',name:'Subway Surfers',cat:'Action',emoji:'🚇',desc:'Løp, hopp og unngå hindringer',url:'https://subwaysurfers.org/',colors:['#f5a34a','#df5d6b']},
- {id:'slope',name:'Slope',cat:'Arcade',emoji:'🔴',desc:'Styr ballen nedover bakken',url:'https://slopegame.io/',colors:['#4d82f0','#8c55db']},
- {id:'motox3m',name:'Moto X3M',cat:'Racing',emoji:'🏍️',desc:'Motorsykkel og stunt',url:'https://motox3m.co/',colors:['#f6d35b','#e66a3d']},
- {id:'retrobowl',name:'Retro Bowl',cat:'Sport',emoji:'🏈',desc:'Amerikansk fotball',url:'https://retrobowl.me/',colors:['#6fba85','#347d62']},
- {id:'basketballstars',name:'Basketball Stars',cat:'Sport',emoji:'🏀',desc:'Spill basketball',url:'https://www.basketballstars.com/',colors:['#f4a45a','#d65d48']},
- {id:'geometrydash',name:'Geometry Dash',cat:'Arcade',emoji:'🔷',desc:'Hopp i takt med musikken',url:'https://geometrydash.io/',colors:['#a16df1','#4c5ee0']},
- {id:'stickmanhook',name:'Stickman Hook',cat:'Action',emoji:'🪝',desc:'Sving deg gjennom banen',url:'https://stickmanhook.com/',colors:['#5bd1bc','#397bb8']}
+ {id:'driftboss',name:'Drift Boss',cat:'Racing',emoji:'🏎️',desc:'Drift deg gjennom banen',url:'https://www.crazygames.com/embed/drift-boss',colors:['#ff8a45','#d83f75']},
+ {id:'monkeymart',name:'Monkey Mart',cat:'Action',emoji:'🐵',desc:'Driv din egen butikk',url:'https://www.crazygames.com/embed/monkey-mart',colors:['#f7c65b','#e77d43']},
+ {id:'drivemad',name:'Drive Mad',cat:'Racing',emoji:'🚙',desc:'Kjør gjennom vanskelige baner',url:'https://www.crazygames.com/embed/drive-mad',colors:['#52c8d9','#3472b9']},
+ {id:'flappybird',name:'Flappy Bird',cat:'Arcade',emoji:'🐤',desc:'Hold fuglen i lufta',url:'https://www.crazygames.com/embed/flappy-bird',colors:['#78d7b1','#3b9b9c']},
+ {id:'subwaysurfers',name:'Subway Surfers',cat:'Action',emoji:'🚇',desc:'Løp, hopp og unngå hindringer',url:'https://www.crazygames.com/embed/subway-surfers',colors:['#f5a34a','#df5d6b']},
+ {id:'slope',name:'Slope',cat:'Arcade',emoji:'🔴',desc:'Styr ballen nedover bakken',url:'https://www.crazygames.com/embed/slope',colors:['#4d82f0','#8c55db']},
+ {id:'motox3m',name:'Moto X3M',cat:'Racing',emoji:'🏍️',desc:'Motorsykkel og stunt',url:'https://www.crazygames.com/embed/moto-x3m',colors:['#f6d35b','#e66a3d']},
+ {id:'retrobowl',name:'Retro Bowl',cat:'Sport',emoji:'🏈',desc:'Amerikansk fotball',url:'https://www.crazygames.com/embed/retro-bowl',colors:['#6fba85','#347d62']},
+ {id:'basketballstars',name:'Basketball Stars',cat:'Sport',emoji:'🏀',desc:'Spill basketball',url:'https://www.crazygames.com/embed/basketball-stars',colors:['#f4a45a','#d65d48']},
+ {id:'geometrydash',name:'Geometry Dash',cat:'Arcade',emoji:'🔷',desc:'Hopp i takt med musikken',url:'https://www.crazygames.com/embed/geometry-dash',colors:['#a16df1','#4c5ee0']},
+ {id:'stickmanhook',name:'Stickman Hook',cat:'Action',emoji:'🪝',desc:'Sving deg gjennom banen',url:'https://www.crazygames.com/embed/stickman-hook',colors:['#5bd1bc','#397bb8']}
 ];
 const $=s=>document.querySelector(s);let category='Alle';let favorites=JSON.parse(localStorage.getItem('gc-favs')||'[]');let recent=JSON.parse(localStorage.getItem('gc-recent')||'[]');
 function card(g){const isFav=favorites.includes(g.id);return `<article class="game-card"><div class="cover" style="--c1:${g.colors[0]};--c2:${g.colors[1]}"><span>${g.emoji}</span></div><div class="game-info"><div class="tag">${g.cat}</div><h3>${g.name}</h3><p>${g.desc}</p><div class="playrow"><button class="play" data-play="${g.id}">Spill nå</button><button class="fav ${isFav?'on':''}" data-fav="${g.id}" aria-label="Legg til favoritt">${isFav?'★':'☆'}</button></div></div></article>`}
